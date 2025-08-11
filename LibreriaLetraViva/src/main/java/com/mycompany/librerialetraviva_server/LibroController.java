@@ -20,7 +20,7 @@ public class LibroController {
     }
     
     public boolean insertarLibro(Libro libro){
-        return libroDAO.insertarPersona(libro);
+        return libroDAO.insertarLibro(libro);
     }
     
     public boolean actualizarPersona(Libro libro){

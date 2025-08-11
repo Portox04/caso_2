@@ -16,11 +16,11 @@ import java.util.List;
 public class LibroDAO {
 
     public List<Libro> obtenerLibros() {
-        List<Libro> personas = new ArrayList<>();
+        List<Libro> libro = new ArrayList<>();
         String query = "SELECT id_libro,isbn, titulo, autor,editorial, fecha_publicacion, precio, stock, categoria, descripcion FROM libro";
         try (Connection conn = Conexion.getConnection(); Statement stmt = conn.createStatement(); ResultSet rs = stmt.executeQuery(query)) {
             while (rs.next()) {
-                personas.add(new Libro(
+                libro.add(new Libro(
                         rs.getInt("id_libro"),
                         rs.getNString("isbn"),
                         rs.getString("titulo"),
@@ -36,14 +36,14 @@ public class LibroDAO {
         } catch (SQLException e) {
             e.printStackTrace();
         }
-        return personas;
+        return libro;
     }
 
-    public boolean insertarPersona(Libro libro) {
-        String query = "INSERT INTO persona (id_libro,isbn, titulo, autor,editorial, fecha_publicacion, precio, stock, categoria, descripcion) VALUES (?, ?, ?, ?, ?,?, ?, ?, ?, ?)";
+    public boolean insertarLibro(Libro libro) {
+        String query = "INSERT INTO libro (isbn,id_libro,titulo, autor,editorial, fecha_publicacion, precio, stock, categoria, descripcion) VALUES (?, ?, ?, ?, ?,?, ?, ?, ?, ?)";
         try (Connection conn = Conexion.getConnection(); PreparedStatement pstmt = conn.prepareStatement(query)) {
-            pstmt.setInt(1, libro.getId_libro());
-            pstmt.setString(2, libro.getIsbn());
+            pstmt.setInt(2, libro.getId_libro());
+            pstmt.setString(1, libro.getIsbn());
             pstmt.setString(3, libro.getTitulo());
             pstmt.setString(4, libro.getAutor());
             pstmt.setString(5, libro.getEditorial());
